@@ -1,0 +1,36 @@
+/**
+ * 50. Pow(x, n) (Medium)
+ * https://leetcode.com/problems/powx-n/
+ *
+ * Approach: binary exponentiation with a positive exponent, one reciprocal at the end
+ * (taking 1/x first amplifies rounding error on inputs like x close to -1).
+ * Recurrence: T(n) = T(n/2) + O(1)  ->  O(log n)
+ * Time: O(log |n|), Space: O(1)
+ */
+public class P0050_PowXN {
+
+    static class Solution {
+        public double myPow(double x, int n) {
+            long exp = Math.abs((long) n);
+            double result = 1.0;
+            double base = x;
+            while (exp > 0) {
+                if ((exp & 1) == 1) {
+                    result *= base;
+                }
+                base *= base;
+                exp >>= 1;
+            }
+            return n < 0 ? 1.0 / result : result;
+        }
+    }
+
+    public static void main(String[] args) {
+        Solution s = new Solution();
+        System.out.println("Pow(x, n)");
+        System.out.println(s.myPow(2.0, 10) + "  expected 1024.0");
+        System.out.println(s.myPow(2.1, 3) + "  expected ~9.261");
+        System.out.println(s.myPow(2.0, -2) + "  expected 0.25");
+        System.out.printf("%.5f  expected 191.06370%n", s.myPow(-0.9999999968539456, -1669585506));
+    }
+}
