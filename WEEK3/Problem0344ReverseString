@@ -1,0 +1,35 @@
+import java.util.Arrays;
+
+/**
+ * 344. Reverse String (Easy)
+ * https://leetcode.com/problems/reverse-string/
+ *
+ * Approach: two pointers swap from both ends, in place.
+ * Time: O(n), Space: O(1)
+ */
+public class Problem0344ReverseString {
+
+    static class Solution {
+        public void reverseString(char[] s) {
+            int left = 0, right = s.length - 1;
+            while (left < right) {
+                char temp = s[left];
+                s[left] = s[right];
+                s[right] = temp;
+                left++;
+                right--;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+        System.out.println("Reverse String");
+        char[] a = {'h', 'e', 'l', 'l', 'o'};
+        sol.reverseString(a);
+        System.out.println(Arrays.toString(a) + "  expected [o, l, l, e, h]");
+        char[] b = {'H', 'a', 'n', 'n', 'a', 'h'};
+        sol.reverseString(b);
+        System.out.println(Arrays.toString(b) + "  expected [h, a, n, n, a, H]");
+    }
+}
